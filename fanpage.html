@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Celebrity Profile - Keanu Reeves</title>
+    <style>
+        /* ===== CSS VARIABLES & RESET ===== */
+        :root {
+            --primary-color: #1a1a2e;
+            --secondary-color: #16213e;
+            --accent-color: #e94560;
+            --text-color: #ffffff;
+            --text-muted: #b8b8b8;
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="light"] {
+            --primary-color: #f0f0f0;
+            --secondary-color: #ffffff;
+            --accent-color: #e94560;
+            --text-color: #1a1a2e;
+            --text-muted: #555555;
+            --card-bg: rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--text-color);
+            min-height: 100vh;
+            transition: var(--transition);
+            overflow-x: hidden;
+        }
+
+        /* ===== THEME TOGGLE ===== */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--accent-color);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            color: white;
+            z-index: 1000;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(233, 69, 96, 0.4);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(233, 69, 96, 0.6);
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 20px 50px;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            margin-bottom: 60px;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .celebrity-image-container {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+        }
+
+        .celebrity-image-container:hover {
+            transform: scale(1.02);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+        }
+
+        .celebrity-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            padding: 30px;
+            transform: translateY(100%);
+            transition: var(--transition);
+        }
+
+        .celebrity-image-container:hover .image-overlay {
+            transform: translateY(0);
+        }
+
+        .celebrity-info h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, var(--accent-color), #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                filter: brightness(1);
+            }
+            50% {
+                filter: brightness(1.2);
+            }
+        }
+
+        .celebrity-tagline {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        /* ===== BIO SECTION ===== */
+        .bio-section {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .bio-section h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+            position: relative;
+            display: inline-block;
+        }
+
+        .bio-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        .bio-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-color);
+        }
+
+        /* ===== FACTS SECTION ===== */
+        .facts-section {
+            margin-bottom: 40px;
+        }
+
+        .facts-section h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--accent-color);
+        }
+
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .fact-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1s ease backwards;
+        }
+
+        .fact-card:nth-child(1) { animation-delay: 0.3s; }
+        .fact-card:nth-child(2) { animation-delay: 0.4s; }
+        .fact-card:nth-child(3) { animation-delay: 0.5s; }
+        .fact-card:nth-child(4) { animation-delay: 0.6s; }
+
+        .fact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: var(--transition);
+        }
+
+        .fact-card:hover::before {
+            left: 100%;
+        }
+
+        .fact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(233, 69, 96, 0.2);
+            border-color: var(--accent-color);
+        }
+
+        .fact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .fact-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--accent-color);
+        }
+
+        .fact-description {
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ===== INTERACTIVE SECTION ===== */
+        .interactive-section {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            animation: fadeInUp 1s ease 0.7s backwards;
+        }
+
+        .interactive-section h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--accent-color);
+        }
+
+        .fun-fact-display {
+            background: rgba(233, 69, 96, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed var(--accent-color);
+            transition: var(--transition);
+        }
+
+        .fun-fact-text {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: var(--text-color);
+        }
+
+        .generate-btn {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: bold;
+            box-shadow: 0 5px 20px rgba(233, 69, 96, 0.4);
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(233, 69, 96, 0.6);
+        }
+
+        .generate-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* ===== GALLERY SECTION ===== */
+        .gallery-section {
+            margin-top: 40px;
+            animation: fadeInUp 1s ease 0.8s backwards;
+        }
+
+        .gallery-section h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--accent-color);
+            text-align: center;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 1;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+            padding: 20px;
+            transform: translateY(100%);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+
+        .gallery-caption p {
+            color: white;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .celebrity-info h1 {
+                font-size: 2.5rem;
+            }
+
+            .celebrity-image {
+                height: 350px;
+            }
+
+            .container {
+                padding: 80px 15px 30px;
+            }
+
+            .theme-toggle {
+                top: 10px;
+                right: 10px;
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* ===== SCROLL ANIMATION ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="themeToggle">🌙 Light Mode</button>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="celebrity-image-container">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=800&fit=crop" 
+                     alt="Keanu Reeves" 
+                     class="celebrity-image"
+                     id="mainImage">
+                <div class="image-overlay">
+                    <p style="color: white; font-size: 1.1rem;">"Be excellent to each other"</p>
+                </div>
+            </div>
+
+            <div class="celebrity-info">
+                <h1>Keanu Reeves</h1>
+                <p class="celebrity-tagline">Actor • Producer • Musician • Philanthropist</p>
+                <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-muted);">
+                    Born in Beirut, Lebanon, Keanu Reeves is one of Hollywood's most beloved and humble actors. 
+                    From action-packed blockbusters to thoughtful dramas, he's captivated audiences for over 
+                    three decades with his versatility and genuine kindness.
+                </p>
+            </div>
+        </section>
+
+        <!-- Bio Section -->
+        <section class="bio-section fade-in">
+            <h2>About Keanu</h2>
+            <p class="bio-text">
+                Keanu Charles Reeves was born on September 2, 1964, in Beirut, Lebanon. His career took off 
+                in the late 1980s with films like "Bill & Ted's Excellent Adventure" and "Point Break." 
+                He achieved global superstardom as Neo in "The Matrix" trilogy and John Wick in the 
+                acclaimed action series. Beyond acting, Keanu is known for his generosity, having 
+                donated millions to children's hospitals and cancer research, often anonymously. 
+                He's also a motorcycle enthusiast and co-founded Arch Motorcycle Company.
+            </p>
+        </section>
+
+        <!-- Interesting Facts Section -->
+        <section class="facts-section fade-in">
+            <h2>Interesting Facts</h2>
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <div class="fact-icon">🎸</div>
+                    <h3 class="fact-title">Multi-Talented Musician</h3>
+                    <p class="fact-description">
+                        Keanu played bass guitar in the band Dogstar for over 10 years and continues to 
+                        perform with his current band, Ceremonial. He's released multiple albums and 
+                        tours internationally.
+                    </p>
+                </div>
+
+                <div class="fact-card">
+                    <div class="fact-icon">🏍️</div>
+                    <h3 class="fact-title">Motorcycle Enthusiast</h3>
+                    <p class="fact-description">
+                        He co-founded Arch Motorcycle Company in 2011, designing and building 
+                        custom American-made motorcycles. His passion for riding started in his 
+                        early twenties.
+                    </p>
+                </div>
+
+                <div class="fact-card">
+                    <div class="fact-icon">📚</div>
+                    <h3 class="fact-title">Published Author</h3>
+                    <p class="fact-description">
+                        Keanu wrote a poetry book called "Ode to Happiness" in 2011, illustrated by 
+                        artist Alexandra Grant. The book explores themes of sadness and depression 
+                        through heartfelt verse.
+                    </p>
+                </div>
+
+                <div class="fact-card">
+                    <div class="fact-icon">💪</div>
+                    <h3 class="fact-title>Stunt Performer</h3>
+                    <p class="fact-description">
+                        He performs many of his own stunts in the John Wick series, training 
+                        extensively in judo, jiu-jitsu, and tactical firearms. His dedication 
+                        to authenticity is legendary in Hollywood.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Fun Fact Generator -->
+        <section class="interactive-section fade-in">
+            <h2>🎲 Random Keanu Fact Generator</h2>
+            <div class="fun-fact-display">
+                <p class="fun-fact-text" id="funFact">Click the button below to discover an amazing fact about Keanu Reeves!</p>
+            </div>
+            <button class="generate-btn" id="generateBtn">Generate Random Fact</button>
+        </section>
+
+        <!-- Photo Gallery -->
+        <section class="gallery-section fade-in">
+            <h2>📸 Iconic Moments</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=400&fit=crop" 
+                         alt="The Matrix">
+                    <div class="gallery-caption">
+                        <p>The Matrix (1999) - Neo</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1594908900066-3f47337549d8?w=400&h=400&fit=crop" 
+                         alt="John Wick">
+                    <div class="gallery-caption">
+                        <p>John Wick Series</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=400&h=400&fit=crop" 
+                         alt="Speed">
+                    <div class="gallery-caption">
+                        <p>Speed (1994)</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e63?w=400&h=400&fit=crop" 
+                         alt="Point Break">
+                    <div class="gallery-caption">
+                        <p>Point Break (1991)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // ===== THEME TOGGLE FUNCTIONALITY =====
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        let isDarkMode = true;
+
+        themeToggle.addEventListener('click', () => {
+            isDarkMode = !isDarkMode;
+            
+            if (isDarkMode) {
+                body.removeAttribute('data-theme');
+                themeToggle.textContent = '🌙 Light Mode';
+            } else {
+                body.setAttribute('data-theme', 'light');
+                themeToggle.textContent = '☀️ Dark Mode';
+            }
+        });
+
+        // ===== FUN FACT GENERATOR =====
+        const funFacts = [
+            "Keanu Reeves donated a significant portion of his earnings from The Matrix sequels to the special effects and costume design teams.",
+            "He gave away millions from his salary to help fund children's hospitals and cancer research, often without telling anyone.",
+            "Keanu is fluent in English and French, and he learned some German and Italian for various roles.",
+            "He turned down the role of Speed Racer to focus on more dramatic projects, showing his commitment to artistic integrity.",
+            "Keanu lived in a small apartment for years despite being worth millions, preferring a simple, humble lifestyle.",
+            "He's known for taking public transportation around Los Angeles and often gives up his seat to others.",
+            "Keanu secretly funded a children's hospital wing and only found out when someone recognized him there.",
+            "He learned to play bass guitar specifically to join a band and has been performing music for over 25 years.",
+            "Keanu's favorite color is blue, and he often incorporates it into his wardrobe choices.",
+            "He's an avid reader and has been known to recommend books to fans and interviewers.",
+            "Keanu established a private foundation that supports children's hospitals and cancer research.",
+            "He's close friends with the late Robin Williams, who gave him career advice early on.",
+            "Keanu has black belts in multiple martial arts disciplines for his action roles.",
+            "He once bought a Harley-Davidson for a stranger who couldn't afford it after hearing their story.",
+            "Keanu prefers to keep his personal life private and rarely discusses relationships in interviews."
+        ];
+
+        const generateBtn = document.getElementById('generateBtn');
+        const funFactText = document.getElementById('funFact');
+
+        generateBtn.addEventListener('click', () => {
+            // Add animation
+            funFactText.style.opacity = '0';
+            funFactText.style.transform = 'translateY(10px)';
+            
+            setTimeout(() => {
+                const randomIndex = Math.floor(Math.random() * funFacts.length);
+                funFactText.textContent = funFacts[randomIndex];
+                
+                // Fade in
+                funFactText.style.transition = 'all 0.5s ease';
+                funFactText.style.opacity = '1';
+                funFactText.style.transform = 'translateY(0)';
+            }, 300);
+        });
+
+        // ===== SCROLL ANIMATIONS =====
+        const fadeElements = document.querySelectorAll('.fade-in');
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        fadeElements.forEach(element => {
+            observer.observe(element);
+        });
+
+        // ===== FACT CARD INTERACTIONS =====
+        const factCards = document.querySelectorAll('.fact-card');
+
+        factCards.forEach(card => {
+            card.addEventListener('click', () => {
+                // Add a subtle pulse effect
+                card.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    card.style.transform = '';
+                }, 150);
+            });
+        });
+
+        // ===== GALLERY INTERACTIONS =====
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        galleryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                // You could add a lightbox effect here
+                console.log('Gallery item clicked!');
+            });
+        });
+
+        // ===== ADDITIONAL INTERACTIVE FEATURES =====
+        
+        // Add typing effect to the main heading
+        const mainHeading = document.querySelector('.celebrity-info h1');
+        const originalText = mainHeading.textContent;
+        mainHeading.textContent = '';
+        
+        let charIndex = 0;
+        function typeWriter() {
+            if (charIndex < originalText.length) {
+                mainHeading.textContent += originalText.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeWriter, 100);
+            }
+        }
+        
+        // Start typing effect after a short delay
+        setTimeout(typeWriter, 500);
+
+        // ===== IMAGE LAZY LOADING =====
+        const images = document.querySelectorAll('img');
+        
+        const imageObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    img.src = img.src;
+                    imageObserver.unobserve(img);
+                }
+            });
+        });
+
+        images.forEach(img => imageObserver.observe(img));
+
+        // ===== CONSOLE EASTER EGG =====
+        console.log('🎬 Thanks for checking out the code! Keanu would approve.');
+        console.log('💡 Tip: Try clicking the theme toggle and generating some fun facts!');
+    </script>
+</body>
+</html>
