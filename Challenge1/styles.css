@@ -1,0 +1,104 @@
+/* styles.css - Challenge #1 (Skeleton) */
+body {
+    margin: 0;
+    padding: 0;
+}
+
+.container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    padding: 15px;
+    max-width: 800px;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: lightsteelblue;
+
+}
+
+.site-header{
+    color: hotpink;
+    font-weight: bold;
+    text-align: center;
+    font-size: x-large;
+}
+
+.site-header h1{
+    margin:0;
+}
+
+.tagline{
+    font-size: large;
+    color: darkslategray;
+    font-style: italic;
+    font-weight: lighter;
+}
+
+.mascot-placeholder{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+    border: 2px solid black;
+    border-radius: 15px;
+    margin: auto;
+    max-width: 300px;
+    
+
+}
+
+#mascot-image{
+    
+    /* justify-content: center;
+    align-items: center; */
+    max-height: 250px;
+    max-width: 300px;
+}
+
+.about{
+    line-height: 30px;
+}
+
+.actions{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.buy-tickets{
+    margin: 15px;
+    padding: 14px 28px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    box-shadow: 0 0 7px 3px rgba(18, 219, 45, 0.5);
+    background-color: #22c55e;
+}
+
+.make-donation{
+    margin: 15px;
+    padding: 14px 28px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    box-shadow: 0 0 7px 3px rgba(101, 14, 223, 0.5);
+    background-color: #6366f1;
+}
+
+.site-footer{
+    padding: 0px;
+    text-align: center;
+    font-size: 15px;          
+    color: #6c757d;             
+    border-top: 1px solid #e0e0e0; 
+    width: 100%;
+}

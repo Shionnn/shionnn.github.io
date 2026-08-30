@@ -1,0 +1,98 @@
+/* styles.css - Challenge #2 (Skeleton: Rides Gallery) */
+
+
+/* 0) Base page */
+body{
+    /* max-width: 800px; */
+    max-height: 800px;
+}
+
+
+/* 1) Container */
+.container{
+    font-family: Arial, Helvetica, sans-serif;
+   
+}
+
+
+/* 2) Section heading */
+
+.attractions h2{
+    text-align: center;
+    font-weight: bolder;
+}
+
+
+/* 3) Cards wrapper (center all cards horizontally) */
+.cards{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    
+}
+
+
+/* 4) Card (size, spacing, border, rounded corners) */
+
+.card{
+    margin: 15px;
+    width: 16rem;
+    height: 20rem;
+    border: 2px solid #ccc;
+    border-radius: 15px; 
+
+    display: flex;
+    flex-direction: column;
+    background-color: #fff; 
+    
+}
+
+
+/* 5) Card text (h3 title, paragraph blurb) */
+.card h3{
+ padding-left: 10px;
+ margin-bottom: 0;
+}
+
+.blurb{
+    padding-left: 10px;
+    line-height:2rem;
+}
+
+/* 6) Card image (fit within card, centered) */
+
+.card img{
+    height: 50%;
+    width: 100%;
+    object-fit: cover;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px; 
+}
+/* 7) Hover state: change border to green, then make it wigglew */
+
+.card:hover {
+  border-color: red;
+  animation: wiggle 0.5s ease-in-out; 
+}
+
+@keyframes wiggle {
+  0% { transform: rotate(0deg); }
+  15% { transform: rotate(-3deg); }
+  30% { transform: rotate(2deg); }
+  45% { transform: rotate(-2deg); }
+  60% { transform: rotate(1deg); }
+  75% { transform: rotate(-1deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* 8) Footer */
+
+.site-footer{
+    padding: 0px;
+    text-align: center;
+    font-size: 15px;          
+    color: #6c757d;             
+    border-top: 1px solid #e0e0e0; 
+    width: 100%;
+}

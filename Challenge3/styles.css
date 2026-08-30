@@ -1,0 +1,314 @@
+/* styles.css - Challenge #3: CSS Land Park Map (Complete) */
+
+/* 0) Base page */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  color: #243447;
+  background: #f4f8f7;
+}
+
+/* 1) Container */
+.container {
+  width: min(920px, 100%);
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+}
+
+/* Site header */
+.site-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.site-header h1 {
+  margin: 0 0 6px;
+  color: #173f3f;
+  font-size: 2rem;
+}
+
+.tagline {
+  margin: 0;
+  color: #5a6d6b;
+  font-size: 1.05rem;
+}
+
+/* Main sections */
+main {
+  margin-bottom: 24px;
+}
+
+h2 {
+  margin: 0 0 16px;
+  color: #173f3f;
+  font-size: 1.5rem;
+}
+
+/* 2) Map section */
+.map-section {
+  margin-bottom: 32px;
+}
+
+/* 3) Map wrapper (positioning context) */
+.map-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid #c6d9d4;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 5px 16px rgba(23, 63, 63, 0.12);
+}
+
+/* 4) Map image */
+.park-map {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 5) Markers (shared base) */
+.marker {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #e83e8c; /* ride color (pink) */
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  z-index: 10;
+}
+
+.marker:hover,
+.marker:focus-visible {
+  outline: 3px solid rgba(232, 62, 140, 0.35);
+  outline-offset: 2px;
+}
+
+/* 5a) Ride markers - positions (tweak these % to match your map.png) */
+#marker-atlantis {
+  top: 33%;
+  left: 23%;
+}
+
+#marker-gyro {
+  top: 70%;
+  left: 72%;
+}
+
+#marker-carousel {
+  top: 58%;
+  left: 30%;
+}
+
+#marker-river {
+  top: 22%;
+  left: 73%;
+}
+
+/* 5b) Landmark markers - example positions (adjust as needed) */
+/* If your assignment has specific landmark IDs, replace these */
+
+#marker-entrance {
+  top: 80%;
+  left: 10%;
+  background: #f0a202; /* landmark color (orange/yellow) */
+  z-index: 11;
+}
+
+#marker-info {
+  top: 15%;
+  left: 85%;
+  background: #f0a202;
+  z-index: 11;
+}
+
+/* 6) Tooltips */
+.tooltip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  display: block;
+  width: max-content;
+  max-width: 180px;
+  padding: 5px 9px;
+  transform: translateX(-50%);
+  border: 1px solid #b9ccca;
+  border-radius: 5px;
+  color: #173f3f;
+  background: #fff;
+  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.18);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.25;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  z-index: 30;
+}
+
+.tooltip::after {
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  transform: translateX(-50%) rotate(45deg);
+  border-right: 1px solid #b9ccca;
+  border-bottom: 1px solid #b9ccca;
+  background: #fff;
+  content: "";
+}
+
+.marker:hover .tooltip,
+.marker:focus-visible .tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 7) Legend box */
+.legend {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  min-width: 145px;
+  padding: 9px 12px;
+  border: 1px solid #b9ccca;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.94);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  z-index: 20;
+}
+
+.legend h3 {
+  margin: 0 0 5px;
+  font-size: 0.95rem;
+}
+
+.legend ul {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  margin: 3px 0;
+}
+
+.legend .dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: #e83e8c; /* ride */
+  box-shadow: 0 0 0 1px #e83e8c;
+}
+
+.legend .dot.landmark {
+  background: #f0a202; /* landmark */
+  box-shadow: 0 0 0 1px #f0a202;
+}
+
+/* 8) Fixed Back to Top button */
+.back-to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 20px;
+  z-index: 100;
+  padding: 9px 15px;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  background: #287f78;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.back-to-top:hover,
+.back-to-top:focus-visible {
+  transform: translateY(-2px);
+  background: #1b5e59;
+}
+
+/* 9) Footer */
+.site-footer {
+  padding: 20px 24px;
+  color: #6c7d7b;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+/* 10) Getting Here & Around section */
+.transport {
+  margin-top: 36px;
+}
+
+.transport-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.transport-info h3,
+.transport-discounts h3 {
+  margin-top: 0;
+  margin-bottom: 8px;
+  color: #173f3f;
+  font-size: 1.15rem;
+}
+
+.transport-info p,
+.transport-discounts p {
+  margin-top: 0;
+}
+
+.transport-discounts ul {
+  margin: 8px 0 0 18px;
+  padding: 0;
+}
+
+.transport-discounts li {
+  margin: 4px 0;
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .transport-columns {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .legend {
+    right: 8px;
+    bottom: 8px;
+  }
+
+  .back-to-top {
+    right: 12px;
+    bottom: 12px;
+  }
+}
