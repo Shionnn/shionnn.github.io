@@ -3,257 +3,158 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your Name | CV</title>
+    <title>Shion | CV</title>
+
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <!-- Small custom CSS: only the brand colours Bootstrap cannot express -->
     <style>
         :root {
             --navy: #17324d;
             --blue: #2878a8;
             --light-blue: #eaf5fb;
-            --text: #263238;
             --muted: #60717c;
-            --white: #ffffff;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
         }
 
         body {
             font-family: Arial, Helvetica, sans-serif;
-            color: var(--text);
             background: linear-gradient(135deg, #dfeef5, #f8fbfd);
-            line-height: 1.6;
         }
 
         .page {
-            width: min(1100px, 92%);
-            margin: 35px auto;
-            background: var(--white);
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #fff;
             box-shadow: 0 10px 30px rgba(23, 50, 77, 0.15);
         }
 
-        header {
-            display: flex;
-            align-items: center;
-            gap: 28px;
-            padding: 38px 45px;
-            color: var(--white);
+        .brand-gradient {
             background: linear-gradient(120deg, var(--navy), var(--blue));
         }
+
+        .bg-navy { background-color: var(--navy); }
+        .text-navy { color: var(--navy); }
+        .text-blue { color: var(--blue); }
+
+        .hero-subtitle { color: #d8f2ff; }
 
         .profile-photo {
             width: 150px;
             height: 150px;
+            object-fit: cover;
+            background: #d9e7ee;
             border: 5px solid rgba(255, 255, 255, 0.85);
             border-radius: 50%;
-            object-fit: cover;
-            object-position: center;
-            background: #d9e7ee;
         }
 
-        .header-text h1 {
-            font-size: clamp(2rem, 5vw, 3.3rem);
-            letter-spacing: 1px;
-        }
-
-        .header-text h2 {
-            margin-top: 4px;
-            font-size: 1.25rem;
-            font-weight: normal;
-            color: #d8f2ff;
-        }
-
-        .contact {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px 18px;
-            margin-top: 15px;
-            font-size: 0.95rem;
-        }
-
-        .contact a {
-            color: var(--white);
-            text-decoration: none;
-        }
-
-        .contact a:hover {
-            text-decoration: underline;
-        }
-
-        main {
-            display: grid;
-            grid-template-columns: 1.4fr 0.8fr;
-            gap: 32px;
-            padding: 38px 45px 45px;
-        }
-
-        section {
-            margin-bottom: 32px;
-        }
-
-        section:last-child {
-            margin-bottom: 0;
-        }
-
-        h3 {
-            padding-bottom: 8px;
-            margin-bottom: 16px;
+        .section-title {
             color: var(--navy);
             font-size: 1.35rem;
+            padding-bottom: 8px;
             border-bottom: 3px solid var(--blue);
         }
 
         .bio-box {
-            padding: 20px;
+            padding: 1.25rem;
             background: var(--light-blue);
             border-left: 5px solid var(--blue);
             border-radius: 8px;
         }
 
-        .job,
-        .education-item {
-            margin-bottom: 22px;
-        }
-
-        .job:last-child,
-        .education-item:last-child {
-            margin-bottom: 0;
-        }
-
-        .job h4,
-        .education-item h4 {
-            color: var(--blue);
-            font-size: 1.1rem;
-        }
-
-        .date {
-            color: var(--muted);
+        .skill-badge {
+            font-weight: 400;
             font-size: 0.9rem;
-            font-style: italic;
-        }
-
-        ul {
-            padding-left: 20px;
-            margin-top: 8px;
-        }
-
-        li {
-            margin-bottom: 7px;
-        }
-
-        .skill-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 9px;
-            list-style: none;
-            padding: 0;
-        }
-
-        .skill-list li {
-            margin: 0;
-            padding: 7px 12px;
             color: var(--navy);
-            background: var(--light-blue);
+            background-color: var(--light-blue);
             border: 1px solid #c7e3ef;
-            border-radius: 20px;
-            font-size: 0.9rem;
         }
 
-        .sidebar {
-            padding-left: 28px;
-            border-left: 1px solid #d9e2e7;
-        }
+        .date { color: var(--muted); font-size: 0.9rem; font-style: italic; }
+        .video-note { color: var(--muted); font-size: 0.82rem; }
 
-        .interest-list {
-            list-style: none;
-            padding: 0;
-        }
+        .contact a { color: #fff; text-decoration: none; }
+        .contact a:hover { text-decoration: underline; }
 
-        .interest-list li {
-            padding: 9px 0;
-            border-bottom: 1px solid #e5edf0;
-        }
-
-        .interest-list li::before {
-            content: "▸";
-            margin-right: 9px;
-            color: var(--blue);
-        }
-
-        .travel-video {
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            border: 0;
-            border-radius: 8px;
-            box-shadow: 0 5px 15px rgba(23, 50, 77, 0.18);
-        }
-
-        .video-note {
-            margin-top: 8px;
-            color: var(--muted);
-            font-size: 0.82rem;
-        }
-
-        footer {
-            padding: 18px;
-            color: var(--white);
-            background: var(--navy);
-            text-align: center;
-            font-size: 0.9rem;
-        }
-
-        @media (max-width: 760px) {
-            .page {
-                width: 100%;
-                margin: 0;
-            }
-
-            header {
-                flex-direction: column;
-                padding: 32px 24px;
-                text-align: center;
-            }
-
-            main {
-                grid-template-columns: 1fr;
-                padding: 30px 24px;
-            }
-
+        /* Sidebar divider: vertical beside the main column, horizontal below it on mobile */
+        @media (min-width: 768px) {
             .sidebar {
-                padding-left: 0;
-                border-left: 0;
+                padding-left: 1.5rem;
+                border-left: 1px solid #d9e2e7;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .sidebar {
+                padding-top: 1.5rem;
                 border-top: 1px solid #d9e2e7;
-                padding-top: 30px;
             }
         }
     </style>
 </head>
 <body>
-    <div class="page">
-        <header>
-            <!-- Replace the image file name below if needed. -->
-            <img class="profile-photo" src="generated-image.png" alt="A smiling profile photo">
 
-            <div class="header-text">
-                <h1>Shion</h1>
-                <h2>Information Systems Student at SMU</h2>
-                <div class="contact">
+    <div class="page my-3 my-md-4 overflow-hidden">
+
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-md navbar-dark bg-navy">
+            <div class="container-fluid px-4 px-md-5">
+                <a class="navbar-brand fw-bold" href="#">Shion</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#cvNav" aria-controls="cvNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="cvNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="#profile">Profile</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#experience">Experience</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#projects">Projects</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#education">Education</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#skills">Skills</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#interests">Interests</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Header -->
+        <header class="brand-gradient text-white d-flex flex-column flex-md-row align-items-center gap-4 p-4 p-md-5 text-center text-md-start">
+            <img class="profile-photo flex-shrink-0" src="generated-image.png" alt="A smiling profile photo">
+
+            <div>
+                <h1 class="display-5 fw-bold mb-0">Shion</h1>
+                <p class="hero-subtitle h5 fw-normal mb-0">Information Systems Student at SMU</p>
+
+                <div class="contact d-flex flex-wrap justify-content-center justify-content-md-start gap-2 gap-md-3 mt-3 small">
                     <span>📍 Singapore</span>
-                    <a href="mailto:your.email@example.com">✉ shionnn1@gmail.com</a>
-                    <a href="tel:+6512345678">☎ +65 9046 8286</a>
-                    <a href="https://www.linkedin.com/" target="_blank">LinkedIn</a>
+                    <a href="mailto:shionnn1@gmail.com">✉ shionnn1@gmail.com</a>
+                    <a href="tel:+6590468286">☎ +65 9046 8286</a>
+                    <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
                 </div>
             </div>
         </header>
 
-        <main>
-            <div class="main-column">
-                <section>
-                    <h3>Profile</h3>
+        <!-- Main content -->
+        <main class="row g-4 p-4 p-md-5">
+
+            <!-- Left column -->
+            <div class="col-md-8">
+
+                <section id="profile" class="mb-4">
+                    <h2 class="section-title mb-3">Profile</h2>
                     <div class="bio-box">
-                        <p>
+                        <p class="mb-0">
                             I am a motivated Information Systems student with an interest in software development,
                             automation, databases and artificial intelligence. I enjoy solving practical problems,
                             learning new technologies and building useful digital solutions. I am organised,
@@ -262,124 +163,147 @@
                     </div>
                 </section>
 
-                <section>
-                    <h3>Work Experience</h3>
-                    <article class="job">
-                        <h4>Student Advisor — AIA Singapore</h4>
-                        <p class="date">2026 – Present</p>
-                        <ul>
-                            <li>Communicate with clients and understand their needs clearly.</li>
-                            <li>Develop customer service, presentation and relationship-building skills.</li>
-                            <li>Manage responsibilities independently while balancing university studies.</li>
-                        </ul>
+                <section id="experience" class="mb-4">
+                    <h2 class="section-title mb-3">Work Experience</h2>
+
+                    <article class="card border-0 shadow-sm mb-3">
+                        <div class="card-body">
+                            <h3 class="h5 text-blue mb-1">Student Advisor — AIA Singapore</h3>
+                            <p class="date mb-2">2026 – Present</p>
+                            <ul class="mb-0">
+                                <li class="mb-1">Communicate with clients and understand their needs clearly.</li>
+                                <li class="mb-1">Develop customer service, presentation and relationship-building skills.</li>
+                                <li class="mb-1">Manage responsibilities independently while balancing university studies.</li>
+                            </ul>
+                        </div>
                     </article>
 
-                    <article class="job">
-                        <h4>Retail Promoter</h4>
-                        <p class="date">Part-time</p>
-                        <ul>
-                            <li>Assist customers and explain product features in a friendly manner.</li>
-                            <li>Support sales activities, stock organisation and daily operations.</li>
-                        </ul>
+                    <article class="card border-0 shadow-sm mb-3">
+                        <div class="card-body">
+                            <h3 class="h5 text-blue mb-1">Retail Promoter</h3>
+                            <p class="date mb-2">Part-time</p>
+                            <ul class="mb-0">
+                                <li class="mb-1">Assist customers and explain product features in a friendly manner.</li>
+                                <li class="mb-1">Support sales activities, stock organisation and daily operations.</li>
+                            </ul>
+                        </div>
                     </article>
 
-                    <article class="job">
-                        <h4>Event Coordinator</h4>
-                        <p class="date">Ad-hoc weekend assignments</p>
-                        <ul>
-                            <li>Help coordinate event activities and manage on-site arrangements.</li>
-                            <li>Work effectively with team members in a fast-paced environment.</li>
-                        </ul>
-                    </article>
-                </section>
-
-                <section>
-                    <h3>Projects</h3>
-                    <article class="job">
-                        <h4>BBDC Lesson Booking Automation Bot</h4>
-                        <p>
-                            Built an automation bot using Node.js, Puppeteer, Telegram integration, PM2 and
-                            CAPTCHA-solving integration to monitor and assist with practical lesson bookings.
-                        </p>
-                    </article>
-
-                    <article class="job">
-                        <h4>AIH PulseCheck Healthcare Chatbot</h4>
-                        <p>
-                            Developed a healthcare chatbot using Dialogflow CX, Node.js and Google Cloud to provide
-                            patient education and support healthcare-related conversation flows.
-                        </p>
+                    <article class="card border-0 shadow-sm mb-3">
+                        <div class="card-body">
+                            <h3 class="h5 text-blue mb-1">Event Coordinator</h3>
+                            <p class="date mb-2">Ad-hoc weekend assignments</p>
+                            <ul class="mb-0">
+                                <li class="mb-1">Help coordinate event activities and manage on-site arrangements.</li>
+                                <li class="mb-1">Work effectively with team members in a fast-paced environment.</li>
+                            </ul>
+                        </div>
                     </article>
                 </section>
 
-                <section>
-                    <h3>Education</h3>
+                <section id="projects" class="mb-4">
+                    <h2 class="section-title mb-3">Projects</h2>
+
+                    <article class="card border-0 shadow-sm mb-3">
+                        <div class="card-body">
+                            <h3 class="h5 text-blue mb-2">BBDC Lesson Booking Automation Bot</h3>
+                            <p class="mb-0">
+                                Built an automation bot using Node.js, Puppeteer, Telegram integration, PM2 and
+                                CAPTCHA-solving integration to monitor and assist with practical lesson bookings.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="card border-0 shadow-sm mb-3">
+                        <div class="card-body">
+                            <h3 class="h5 text-blue mb-2">AIH PulseCheck Healthcare Chatbot</h3>
+                            <p class="mb-0">
+                                Developed a healthcare chatbot using Dialogflow CX, Node.js and Google Cloud to provide
+                                patient education and support healthcare-related conversation flows.
+                            </p>
+                        </div>
+                    </article>
+                </section>
+
+                <section id="education" class="mb-4">
+                    <h2 class="section-title mb-3">Education</h2>
+
                     <article class="education-item">
-                        <h4>Singapore Management University</h4>
-                        <p>Information Systems</p>
-                        <p class="date">Currently pursuing</p>
+                        <h3 class="h5 text-blue mb-1">Singapore Management University</h3>
+                        <p class="mb-1">Information Systems</p>
+                        <p class="date mb-0">Currently pursuing</p>
                     </article>
                 </section>
+
             </div>
 
-            <aside class="sidebar">
-                <section>
-                    <h3>Technical Skills</h3>
-                    <ul class="skill-list">
-                        <li>HTML</li>
-                        <li>CSS</li>
-                        <li>JavaScript</li>
-                        <li>Node.js</li>
-                        <li>Express.js</li>
-                        <li>SQL</li>
-                        <li>Python</li>
-                        <li>Dialogflow CX</li>
-                        <li>Google Cloud</li>
-                        <li>GitHub</li>
-                        <li>Linux</li>
+            <!-- Sidebar -->
+            <aside class="sidebar col-md-4">
+
+                <section id="skills" class="mb-4">
+                    <h2 class="section-title mb-3">Technical Skills</h2>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="badge rounded-pill skill-badge">HTML</span>
+                        <span class="badge rounded-pill skill-badge">CSS</span>
+                        <span class="badge rounded-pill skill-badge">JavaScript</span>
+                        <span class="badge rounded-pill skill-badge">Node.js</span>
+                        <span class="badge rounded-pill skill-badge">Express.js</span>
+                        <span class="badge rounded-pill skill-badge">SQL</span>
+                        <span class="badge rounded-pill skill-badge">Python</span>
+                        <span class="badge rounded-pill skill-badge">Dialogflow CX</span>
+                        <span class="badge rounded-pill skill-badge">Google Cloud</span>
+                        <span class="badge rounded-pill skill-badge">GitHub</span>
+                        <span class="badge rounded-pill skill-badge">Linux</span>
+                    </div>
+                </section>
+
+                <section id="interests" class="mb-4">
+                    <h2 class="section-title mb-3">Interests</h2>
+                    <ul class="list-unstyled mb-0">
+                        <li class="py-2 border-bottom"><span class="text-blue me-2">▸</span>Software development</li>
+                        <li class="py-2 border-bottom"><span class="text-blue me-2">▸</span>Business process automation</li>
+                        <li class="py-2 border-bottom"><span class="text-blue me-2">▸</span>Chatbot development</li>
+                        <li class="py-2 border-bottom"><span class="text-blue me-2">▸</span>Financial markets</li>
+                        <li class="py-2 border-bottom"><span class="text-blue me-2">▸</span>Database optimisation</li>
+                        <li class="py-2 border-bottom"><span class="text-blue me-2">▸</span>Gaming and technology</li>
                     </ul>
                 </section>
 
-                <section>
-                    <h3>Interests</h3>
-                    <ul class="interest-list">
-                        <li>Software development</li>
-                        <li>Business process automation</li>
-                        <li>Chatbot development</li>
-                        <li>Financial markets</li>
-                        <li>Database optimisation</li>
-                        <li>Gaming and technology</li>
+                <section class="mb-4">
+                    <h2 class="section-title mb-3">Favourite Travel Destination</h2>
+                    <div class="ratio ratio-16x9 shadow-sm rounded overflow-hidden">
+                        <iframe
+                            src="https://www.youtube.com/embed/ChxDEAN8EtY?autoplay=1&mute=1&loop=1&playlist=ChxDEAN8EtY&controls=1"
+                            title="Favourite travel destination video"
+                            allow="autoplay; encrypted-media; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-note mt-2 mb-0">Replace VIDEO_ID with the ID of your chosen travel video.</p>
+                </section>
+
+                <section class="mb-4">
+                    <h2 class="section-title mb-3">Personal Qualities</h2>
+                    <ul class="list-unstyled mb-0">
+                        <li class="py-2 border-bottom"><span class="text-blue me-2">▸</span>Systematic problem-solver</li>
+                        <li class="py-2 border-bottom"><span class="text-blue me-2">▸</span>Responsible and adaptable</li>
+                        <li class="py-2 border-bottom"><span class="text-blue me-2">▸</span>Detail-oriented</li>
+                        <li class="py-2 border-bottom"><span class="text-blue me-2">▸</span>Team player</li>
                     </ul>
                 </section>
 
-                <section>
-                    <h3>Favourite Travel Destination</h3>
-                    <!-- Replace VIDEO_ID with a YouTube video's ID. Autoplay requires muted=1. -->
-                    <iframe
-                        class="travel-video"
-                        src="https://www.youtube.com/embed/ChxDEAN8EtY?autoplay=1&mute=1&loop=1&playlist=ChxDEAN8EtY&controls=1"
-                        title="Favourite travel destination video"
-                        allow="autoplay; encrypted-media; picture-in-picture"
-                        allowfullscreen>
-                    </iframe>
-                    <p class="video-note">Replace VIDEO_ID with the ID of your chosen travel video.</p>
-                </section>
-
-                <section>
-                    <h3>Personal Qualities</h3>
-                    <ul class="interest-list">
-                        <li>Systematic problem-solver</li>
-                        <li>Responsible and adaptable</li>
-                        <li>Detail-oriented</li>
-                        <li>Team player</li>
-                    </ul>
-                </section>
             </aside>
+
         </main>
 
-        <footer>
+        <footer class="bg-navy text-white text-center py-3 small">
             © 2026 Shion · Personal Curriculum Vitae
         </footer>
+
     </div>
+
+    <!-- Bootstrap JavaScript CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
 </body>
 </html>
